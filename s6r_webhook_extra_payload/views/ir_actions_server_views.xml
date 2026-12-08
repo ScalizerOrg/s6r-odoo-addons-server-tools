@@ -12,6 +12,11 @@
                     groups="base.group_system"
                     placeholder="e.g. {'user_id': user.id}"
                 />
+                <field
+                    name="webhook_secret_param"
+                    groups="base.group_system"
+                    placeholder="e.g. my_module.webhook_secret"
+                />
             </field>
         </field>
     </record>

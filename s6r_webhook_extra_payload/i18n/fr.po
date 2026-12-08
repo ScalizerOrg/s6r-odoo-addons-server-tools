@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 20.0+e\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-20 11:05+0000\n"
-"PO-Revision-Date: 2026-11-20 11:05+0000\n"
+"POT-Creation-Date: 2026-12-08 11:47+0000\n"
+"PO-Revision-Date: 2026-12-08 11:47+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "MIME-Version: 1.0\n"
@@ -29,7 +29,11 @@ msgid ""
 "\n"
 "Lets an administrator send data that is not a field of the triggering record,\n"
 "such as the id of the user who triggered the action\n"
-"(`{'user_id': user.id}`), without any code change.\n"
+"(`{'user_id': user.id}`), without any code change. A unique `request_id` is\n"
+"also available in the expression.\n"
+"\n"
+"A \"Secret System Parameter\" field names a system parameter whose value is sent\n"
+"in an `Authorization: Bearer <secret>` header.\n"
 msgstr ""
 "\n"
 "Ce module ajoute un champ \"Charge utile supplémentaire (expression Python)\" sur\n"
@@ -43,7 +47,11 @@ msgstr ""
 "\n"
 "Permet à un administrateur d'envoyer une donnée qui n'est pas un champ de\n"
 "l'enregistrement déclencheur, comme l'id de l'utilisateur ayant déclenché\n"
-"l'action (`{'user_id': user.id}`), sans aucune modification de code.\n"
+"l'action (`{'user_id': user.id}`), sans aucune modification de code. Un\n"
+"`request_id` unique est aussi disponible dans l'expression.\n"
+"\n"
+"Un champ \"Paramètre système du secret\" désigne un paramètre système dont\n"
+"la valeur est envoyée dans un en-tête `Authorization: Bearer <secret>`.\n"
 
 #. module: s6r_webhook_extra_payload
 #: model:ir.module.module,summary:base.module_s6r_webhook_extra_payload
@@ -78,8 +86,8 @@ msgid ""
 "I'll be happy to send a webhook for you, but you really need to give me a "
 "URL to reach out to..."
 msgstr ""
-"Je me ferai un plaisir d'envoyer un webhook pour vous, mais il faut "
-"vraiment me donner une URL à contacter..."
+"Je me ferai un plaisir d'envoyer un webhook pour vous, mais il faut vraiment"
+" me donner une URL à contacter..."
 
 #. module: s6r_webhook_extra_payload
 #: model:ir.model.fields,field_description:s6r_webhook_extra_payload.field_ir_actions_server__id
@@ -87,18 +95,32 @@ msgid "ID"
 msgstr ""
 
 #. module: s6r_webhook_extra_payload
+#: model:ir.model.fields,help:s6r_webhook_extra_payload.field_ir_actions_server__webhook_secret_param
+#: model:ir.model.fields,help:s6r_webhook_extra_payload.field_ir_cron__webhook_secret_param
+msgid ""
+"Key of the system parameter holding the secret sent in the 'Authorization: "
+"Bearer <secret>' header. The secret itself is never stored on the action. If"
+" the parameter is missing or empty, the webhook is not sent."
+msgstr ""
+"Clé du paramètre système contenant le secret envoyé dans l'en-tête "
+"'Authorization: Bearer <secret>'. Le secret lui-même n'est jamais stocké sur"
+" l'action. Si le paramètre est absent ou vide, le webhook n'est pas envoyé."
+
+#. module: s6r_webhook_extra_payload
 #: model:ir.model.fields,help:s6r_webhook_extra_payload.field_ir_actions_server__webhook_extra_payload
 #: model:ir.model.fields,help:s6r_webhook_extra_payload.field_ir_cron__webhook_extra_payload
 msgid ""
 "Python expression evaluated in a restricted context (safe_eval) with "
-"'record' (the triggering record), 'user' (the current res.users) and 'env' "
-"available. Must return a dict, merged into the webhook payload. Example: "
-"{'user_id': user.id}"
+"'record' (the triggering record), 'user' (the current res.users), 'env' and "
+"'request_id' (a unique id generated for each call) available. Must return a "
+"dict, merged into the webhook payload. Example: {'user_id': user.id, "
+"'request_id': request_id}"
 msgstr ""
 "Expression Python évaluée dans un contexte restreint (safe_eval) avec "
-"'record' (l'enregistrement déclencheur), 'user' (l'utilisateur courant) et "
-"'env' disponibles. Doit retourner un dictionnaire, fusionné dans le payload "
-"du webhook. Exemple : {'user_id': user.id}"
+"'record' (l'enregistrement déclencheur), 'user' (l'utilisateur courant), "
+"'env' et 'request_id' (un identifiant unique généré à chaque appel) "
+"disponibles. Doit retourner un dictionnaire, fusionné dans le payload du "
+"webhook. Exemple : {'user_id': user.id, 'request_id': request_id}"
 
 #. module: s6r_webhook_extra_payload
 #: model:ir.module.module,shortdesc:base.module_s6r_webhook_extra_payload
@@ -106,9 +128,20 @@ msgid "Scalizer Webhook Extra Payload"
 msgstr "Scalizer Webhook Extra Payload"
 
 #. module: s6r_webhook_extra_payload
+#: model:ir.model.fields,field_description:s6r_webhook_extra_payload.field_ir_actions_server__webhook_secret_param
+#: model:ir.model.fields,field_description:s6r_webhook_extra_payload.field_ir_cron__webhook_secret_param
+msgid "Secret System Parameter"
+msgstr "Paramètre système du secret"
+
+#. module: s6r_webhook_extra_payload
 #: model:ir.model,name:s6r_webhook_extra_payload.model_ir_actions_server
 msgid "Server Action"
 msgstr "Action de serveur"
+
+#. module: s6r_webhook_extra_payload
+#: model_terms:ir.ui.view,arch_db:s6r_webhook_extra_payload.view_server_action_form_webhook_extra_payload
+msgid "e.g. my_module.webhook_secret"
+msgstr "ex. my_module.webhook_secret"
 
 #. module: s6r_webhook_extra_payload
 #: model_terms:ir.ui.view,arch_db:s6r_webhook_extra_payload.view_server_action_form_webhook_extra_payload
