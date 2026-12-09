@@ -2,7 +2,7 @@
 # License LGPL-3.0 or later (https://www.gnu.org/licenses/lgpl.html).
 {
     'name': 'Scalizer Webhook Extra Payload',
-    'version': '20.0.1.0.0',
+    'version': '20.0.1.1.0',
     'author': 'Scalizer',
     'website': 'https://www.scalizer.fr',
     'summary': "Add a configurable Python expression to extend native webhook server action payloads",
@@ -25,7 +25,11 @@ fields selected in `Fields`.
 
 Lets an administrator send data that is not a field of the triggering record,
 such as the id of the user who triggered the action
-(`{'user_id': user.id}`), without any code change.
+(`{'user_id': user.id}`), without any code change. A unique `request_id` is
+also available in the expression.
+
+A "Secret System Parameter" field names a system parameter whose value is sent
+in an `Authorization: Bearer <secret>` header.
     ''',
     'demo': [
     ],
